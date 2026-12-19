@@ -1,0 +1,470 @@
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #eef2f8;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    text-align: center;
+    padding: 38px 20px;
+    background: linear-gradient(120deg, #172554, #263b70);
+    color: white;
+    border-bottom: 4px solid #818cf8;
+    box-shadow: 0 5px 20px rgba(15,23,42,0.15);
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #c7d2fe;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+
+/* =================================
+   COMMON SECTION DESIGN
+================================= */
+
+section {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 26px;
+    border-radius: 16px;
+    border: 1px solid #dce3ee;
+    box-shadow: 0 5px 18px rgba(30,41,59,0.06);
+    transition: 0.3s ease;
+}
+
+section:hover {
+    box-shadow: 0 8px 24px rgba(30,41,59,0.10);
+}
+
+h2 {
+    color: #172554;
+    font-size: 22px;
+    margin-bottom: 24px;
+    padding-left: 12px;
+    border-left: 4px solid #6366f1;
+}
+
+
+/* =================================
+   INPUT SECTION
+================================= */
+
+.input-section label {
+    display: block;
+    margin: 18px 0 9px;
+    font-weight: 600;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 16px;
+    background: #f8fafc;
+    color: #172554;
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus {
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    background: #334a8e;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(79,70,229,0.2);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.reset {
+    background: #b91c1c;
+}
+
+.reset:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+#error {
+    color: #dc2626;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+
+/* =================================
+   HIT AND FAULT LEGEND
+================================= */
+
+.status {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.legend {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    margin-right: 7px;
+}
+
+.fault {
+    background: #ef4444;
+}
+
+.hit {
+    background: #16a34a;
+}
+
+
+/* =================================
+   MEMORY FRAME VISUALIZATION
+================================= */
+
+.frames {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    min-height: 135px;
+    padding: 22px;
+    border-radius: 12px;
+    background: #172554;
+    border: 1px solid #263b70;
+    color: #cbd5e1;
+}
+
+.frame {
+    width: 85px;
+    height: 100px;
+    border: 2px solid #818cf8;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #e0e7ff;
+    color: #172554;
+    font-size: 27px;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: appear 0.3s ease;
+    transition: 0.3s;
+}
+
+.frame small {
+    font-size: 11px;
+    color: #475569;
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+.frame.fault-frame {
+    border-color: #f87171;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.frame.fault-frame small {
+    color: #991b1b;
+}
+
+.frame.hit-frame {
+    border-color: #4ade80;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.frame.hit-frame small {
+    color: #166534;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =================================
+   RESULT MESSAGE
+================================= */
+
+.result {
+    text-align: center;
+    padding: 17px;
+    margin-top: 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    background: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.result.fault-result {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+
+.result.hit-result {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+
+
+/* =================================
+   SIMULATION CONTROLS
+================================= */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.controls button {
+    min-width: 95px;
+}
+
+
+/* =================================
+   PROGRESS BAR
+================================= */
+
+.progress-area {
+    margin-top: 28px;
+}
+
+#stepInfo {
+    margin-bottom: 12px;
+    text-align: center;
+    color: #334155;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 11px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #38bdf8);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =================================
+   STATISTICS DASHBOARD
+================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: #172554;
+    padding: 24px 15px;
+    border-radius: 13px;
+    text-align: center;
+    border: 1px solid #334a8e;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: #263b70;
+    box-shadow: 0 7px 18px rgba(23,37,84,0.2);
+}
+
+.stat-card h3 {
+    font-size: 14px;
+    color: #c7d2fe;
+    margin-bottom: 14px;
+}
+
+.stat-card p {
+    font-size: 29px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+
+/* =================================
+   FIFO EXPLANATION
+================================= */
+
+.explanation {
+    background: #ffffff;
+}
+
+.explanation p {
+    line-height: 1.8;
+    margin-bottom: 18px;
+    color: #475569;
+}
+
+.explanation ol {
+    padding-left: 25px;
+    line-height: 2.2;
+    color: #334155;
+}
+
+.explanation li {
+    padding-left: 5px;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #172554;
+    color: #cbd5e1;
+    border-top: 3px solid #6366f1;
+    font-size: 14px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    header {
+        padding: 28px 15px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .frame {
+        width: 65px;
+        height: 80px;
+        font-size: 22px;
+    }
+
+    .controls {
+        gap: 5px;
+    }
+
+    .controls button {
+        min-width: 75px;
+        padding: 10px;
+    }
+
+}
